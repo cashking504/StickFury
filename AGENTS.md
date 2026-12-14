@@ -18,10 +18,14 @@ Cash is the project owner and final reviewer. ChatGPT and Claude are teammates, 
 5. Run actual browser visual tests when available, and clearly distinguish simulations, deployment checks, and physical iPhone tests. Do not claim visual approval from simulated tests.
 6. Save approved animation modules and use regression tests to protect them; future improvements must not silently replace them.
 
-## First joint task: katana grip
-Claude: independently review V3.0.3 against V3.0.2. Inspect swordPose, drawSwordPose, paintGrippedKatana, katanaWorld and heroContact. Check all four slash styles, right/left facing, wind-up, extension and recovery, hilt fully enclosed by the original glove, guard outside fingers, connected wrist and arm, visual blade hit detection, weapon visibility during guard/crouch, and walking recovery. Review on a separate branch (e.g. claude/katana-review) and open a PR if changes are needed. Do not change the saved walking module or original hero. 
-ChatGPT: review Claude's PR against these constraints, run independent regression checks, and report findings to Cash. If more work is required, make a small separate candidate rather than overwrite Claude's changes.
-Known asset issue: original painted sprites-hd.webp was not present in the repo at last check. Do not generate replacement artwork; handle restoring the original asset as a separate task.
+## Owner-directed division of work (December 14, 2026)
+Cash explicitly assigned Claude movement and combat, and ChatGPT visual animation and presentation.
+- Claude owns movement physics, input response, combat timing, attack logic, collision/hit detection, AI reactions and gameplay balance. Preserve approved movement baselines unless Cash requests a specific change.
+- ChatGPT owns visual animation, pose rendering, grip/limb attachment, cloth movement, lighting, character presentation and effects. Keep original hero artwork/identity; do not edit movement physics, combat hit detection, damage, or input handling without coordinating with Claude.
+- Shared boundary: Claude defines the authoritative action, progress, facing, velocity, contact geometry and timing; ChatGPT renders these states. When an animation needs a timing or hitbox change, discuss in Issue #1 and coordinate a separate patch rather than silently changing mechanics.
+- Work in isolated branches/preview builds and review each other's PRs; do not merge to production without Cash's approval. Avoid parallel edits to the same functions. Prefer separate modules for new render-only changes.
+- First visual task for ChatGPT: restore the original painted HD atlas if exact original bytes can be recovered; improve katana hand/arm visual connection and slash transitions without changing contact or movement. Vector fallback has a known shoulder remnant and thin arm; avoid replacing character design.
+- Claude's independent V3.0.3 review is in reviews/katana-v303-claude-review.md on claude/katana-review. Claude's earlier balance snapshot is available as claude-playtest.html; it is a separate test, not production approval.
 
 ## Handoff format
 Base commit; branch; changed files; scope and reason; actual tests and results; screenshots or recordings if available; unresolved issues; PR link; owner approval status.
