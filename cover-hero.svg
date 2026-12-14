@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 720" width="1400" height="1440"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#061323"/><stop offset="1" stop-color="#18324a"/></linearGradient>
+<linearGradient id="armor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#698da9"/><stop offset=".23" stop-color="#263b51"/><stop offset=".58" stop-color="#101c2e"/><stop offset="1" stop-color="#060c17"/></linearGradient>
+<linearGradient id="plate" x2=".7" y2="1"><stop stop-color="#ebfaff"/><stop offset=".21" stop-color="#8facbf"/><stop offset=".48" stop-color="#405a73"/><stop offset="1" stop-color="#10243b"/></linearGradient>
+<linearGradient id="cyan" x2=".6" y2="1"><stop stop-color="#e4ffff"/><stop offset=".22" stop-color="#72fffa"/><stop offset=".58" stop-color="#03cbd9"/><stop offset="1" stop-color="#05718d"/></linearGradient>
+<linearGradient id="scarf" x2=".2" y2="1"><stop stop-color="#b8fff9"/><stop offset=".4" stop-color="#1ee7e6"/><stop offset="1" stop-color="#006887"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#31ebff" stop-opacity=".3"/><stop offset=".55" stop-color="#18a4dc" stop-opacity=".09"/><stop offset="1" stop-color="#030914" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#99eaff" stroke-opacity=".06"/></pattern>
+</defs>
+<path d="M0 0H700V720H0z" fill="url(#halo)"/><rect width="700" height="720" fill="url(#grid)"/>
+<circle cx="367" cy="302" r="260" fill="none" stroke="#43dcf5" stroke-opacity=".19" stroke-width="2" stroke-dasharray="8 13"/><circle cx="367" cy="302" r="230" fill="none" stroke="#46dfef" stroke-opacity=".12" stroke-width="1"/>
+<g fill="none" stroke="#4cddf0" stroke-width="3" opacity=".4"><path d="M61 117V66H135M565 66h75v51M61 583v51h74M565 634h75v-51"/><path d="M64 92h10m-10 18h16M620 90h16m-16 18h16"/></g>
+<g stroke="#07121e" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+<!-- Scarf and wind-swept silhouette -->
+<path d="M365 248C278 237 226 192 177 201C127 211 95 230 34 205L48 240 11 254C76 287 133 270 185 256C232 251 278 294 349 286Z" fill="url(#scarf)"/>
+<path d="M356 259C266 279 242 297 190 294L120 323 159 333 124 360C216 352 270 320 366 289Z" fill="#0797ae"/>
+<path d="M46 236C116 244 151 207 188 218C251 217 280 263 354 267" fill="none" stroke="#83fff4" stroke-width="5"/>
+<!-- Rear leg and boot -->
+<path d="M310 422L236 478 183 562 121 594 112 631 187 645 235 628 270 559 335 507 363 452Z" fill="url(#armor)"/>
+<path d="M211 499L247 476 278 505 252 542 218 547 198 532Z" fill="url(#plate)"/>
+<path d="M187 557L222 573 203 613 167 625 128 622 140 598Z" fill="#152b42"/><path d="M119 621L178 632 218 618" fill="none" stroke="#cdeeff" stroke-width="4"/>
+<!-- Front leg -->
+<path d="M358 435L436 475 482 540 519 600 581 616 593 652 506 661 468 648 435 580 393 535 323 503Z" fill="url(#armor)"/>
+<path d="M426 494L457 506 479 543 461 573 421 556 405 528Z" fill="url(#plate)"/>
+<path d="M477 574L509 585 530 617 574 630 579 648 510 650 490 634Z" fill="#122a3f"/><path d="M501 648L575 648" fill="none" stroke="#d1faff" stroke-width="4"/>
+<!-- Torso -->
+<path d="M284 278L332 250 413 254 462 293 451 354 417 437 368 464 314 439 288 373 268 321Z" fill="url(#armor)"/>
+<path d="M296 283L339 271 366 304 398 272 436 289 418 344 372 369 318 343Z" fill="url(#plate)"/>
+<path d="M313 352L366 374 419 351 405 397 374 420 338 402Z" fill="#152e48"/>
+<path d="M329 356L364 376 405 357M347 408L374 419 397 402" fill="none" stroke="#11e9e8" stroke-width="6"/>
+<path d="M314 429L371 444 419 427 427 448 369 469 307 449Z" fill="#253b51"/>
+<path d="M350 438L383 441 382 461 350 457Z" fill="url(#plate)"/>
+<!-- Back arm -->
+<path d="M276 282L240 291 217 348 239 392 294 405 315 376 288 346 269 352 288 318Z" fill="url(#armor)"/>
+<path d="M229 344L254 339 272 373 250 393 226 377Z" fill="url(#plate)"/>
+<path d="M286 352L313 355 333 376 315 403 286 406 269 384Z" fill="url(#armor)"/>
+<!-- Lead shoulder, arm, glove -->
+<path d="M436 282L476 294 493 337 477 379 430 374 405 342 414 307Z" fill="url(#armor)"/>
+<path d="M426 297L453 287 477 304 478 328 453 340 425 324Z" fill="url(#plate)"/>
+<path d="M472 341L513 303 558 319 568 359 538 388 490 390 457 374Z" fill="url(#armor)"/>
+<path d="M502 319L534 309 553 328 551 349 520 357 498 343Z" fill="url(#plate)"/>
+<path d="M547 305L579 291 610 303 622 329 607 350 576 359 549 345 539 326Z" fill="url(#armor)"/>
+<path d="M572 298L584 320M591 298L602 320M605 308L615 326" fill="none" stroke="#a1b7ce" stroke-width="4"/>
+<!-- Neck scarf -->
+<path d="M315 244L344 231 409 231 437 254 424 280 392 295 342 285 313 268Z" fill="url(#scarf)"/>
+<path d="M330 253L361 272 397 275 422 261" fill="none" stroke="#d4fff6" stroke-width="5"/>
+<!-- Helmet -->
+<path d="M298 161C300 103 342 65 397 68C460 72 488 113 485 171L475 217 437 250 391 260 342 245 310 213Z" fill="url(#armor)" stroke-width="10"/>
+<path d="M313 151C320 104 355 80 397 84C442 87 462 110 470 144L417 133 370 129Z" fill="#07101d" stroke="none"/>
+<path d="M316 143C324 108 348 90 373 85" fill="none" stroke="#d0ffff" stroke-width="5"/>
+<path d="M309 157L357 167 401 173 477 149 472 185 439 215 401 230 352 209 320 186Z" fill="#030b13"/>
+<path d="M322 168L367 180 404 189 465 164 455 185 427 204 400 213 365 200 335 184Z" fill="url(#cyan)" stroke="#087f97" stroke-width="3"/>
+<path d="M337 177L375 188 404 195 454 176" fill="none" stroke="#edffff" stroke-width="4"/>
+<path d="M334 216L373 239 414 245 446 230" fill="none" stroke="#345b75" stroke-width="5"/>
+<path d="M313 164L301 159 299 192 316 205Z" fill="url(#plate)" stroke-width="5"/>
+</g>
+<g fill="#83fff2"><path d="M39 397l10-13 7 15-7 13zM640 236l6-13 7 13-7 13zM579 540l5-9 6 9-6 9z"/><circle cx="161" cy="104" r="3"/><circle cx="536" cy="121" r="4"/></g>
+<path d="M135 680H610" stroke="#0c141e" stroke-width="12" stroke-linecap="round"/><path d="M180 680H565" stroke="#44d7e5" stroke-opacity=".5" stroke-width="3"/>
+</svg>
