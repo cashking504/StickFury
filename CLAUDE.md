@@ -1,3 +1,3 @@
 @AGENTS.md
 
-Read the shared agreement before editing. Start with the independent V3.0.3 katana review; coordinate with ChatGPT through branches and pull requests, never unreviewed production edits.
+Cash's current assignment: own movement and combat mechanics. ChatGPT owns visual animation and presentation. Coordinate shared action/progress/contact interfaces through GitHub Issue #1, preserve original character art and approved movement, work in isolated branches, and never merge production changes without owner approval.
