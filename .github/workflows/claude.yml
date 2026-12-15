@@ -5,10 +5,10 @@
 # - The job gate below checks who posted the comment: the repository owner's login, OWNER association,
 #   and either no app (Cash directly) or the ChatGPT connector. Comments Claude posts itself never trigger it.
 # - Stop switch: the repository variable CLAUDE_ENABLED must be exactly "true". Delete it or set "false" to stop.
-# - Bounded use: one run per thread at a time, 20 turns, 20 minutes, at most CLAUDE_DAILY_RUNS (default 6) per 24 h.
+# - Bounded use: one run per thread at a time, 20 turns, 20 minutes; CLAUDE_DAILY_RUNS (default 6) per 24 h is best effort.
 # - The tool lists and system prompt below guide Claude's behavior. They are NOT a security boundary.
 #   What actually stops a merge to production is branch protection on main plus the
-#   protect-production check, both configured by Cash.
+#   owner-approval status check (protect-production.yml), both configured by Cash. See the docs for limits.
 name: Claude (movement and combat)
 
 on:
