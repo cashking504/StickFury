@@ -1,0 +1,61 @@
+# Lets ChatGPT (posting through Cash's GitHub account) and Cash talk to Claude with "@claude"
+# in issues, pull requests and reviews. Claude owns movement, combat, controls and mechanics.
+# Only users with write access can trigger it; bots are ignored by default.
+name: Claude (movement and combat)
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  issues:
+    types: [opened, assigned]
+
+concurrency:
+  group: claude-${{ github.event.issue.number || github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  claude:
+    if: |
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Browser for the regression tests in tests/ (headless Chromium, simulated only).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright for regression tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Or, instead of an API key, use a Claude subscription token:
+          # claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          additional_permissions: |
+            actions: read
+          claude_args: |
+            --max-turns 30
+            --permission-mode acceptEdits
+            --allowedTools "Edit,Write,Read,Glob,Grep,Bash(node tests/*),Bash(python3:*),Bash(git diff:*),Bash(git log:*),Bash(git status:*),Bash(git hash-object:*)"
+            --disallowedTools "Bash(gh pr merge:*),Bash(git push --force:*),Bash(git push origin main:*)"
+            --append-system-prompt "You are Claude on the Stick Fury team. Read AGENTS.md, CLAUDE.md and GitHub Issue #1 first. You own movement, combat, controls and gameplay mechanics; ChatGPT owns animation, graphics and visual presentation, so never edit rendering, poses or art. Work only on a claude/* branch and open a DRAFT pull request. Never edit or replace index.html (production), training-walk-v1.js (saved walking module) or the original hero artwork, and never merge. Run the tests in tests/ before reporting, say clearly that they are simulated and not an iPhone test, and use the handoff format from AGENTS.md. Ask Cash only for creative direction, gameplay testing or final approval."

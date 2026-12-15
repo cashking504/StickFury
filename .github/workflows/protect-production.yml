@@ -1,0 +1,32 @@
+# Fails a pull request that changes the production game or the saved walking module
+# unless Cash has added the "owner-approved" label. Pair with branch protection on main.
+name: Protect production
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check protected files
+        env:
+          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'owner-approved') }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE" "$HEAD" | grep -E '^(index\.html|training-walk-v1\.js|sprites-data\.js|cover-hero\.svg|neon-stage\.svg|fighters-hd\.svg)$' || true)
+          if [ -n "$changed" ] && [ "$APPROVED" != "true" ]; then
+            echo "::error::Protected production/art files changed without the owner-approved label:"
+            echo "$changed"
+            exit 1
+          fi
+          echo "OK: no protected files changed, or the owner approved."
