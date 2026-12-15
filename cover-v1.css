@@ -1,0 +1,41 @@
+/* Opening presentation only: original hero atlas + original monster boss. */
+#menu.opening{background:linear-gradient(90deg,#02060fed 0%,#080914d9 32%,#1111253a 75%),radial-gradient(ellipse at 75% 28%,#6d2a2b80,transparent 60%),url('neon-stage.svg?v=10') center/cover;text-align:left;isolation:isolate}
+#menu.opening #openingArt{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 73% 36%,#ff5b2c26,transparent 58%),radial-gradient(ellipse at 25% 60%,#21e4ff22,transparent 58%);border-bottom:1px solid #e4a46a38}
+#openingArt:before{content:'';position:absolute;inset:0;z-index:0;opacity:.45;background:repeating-linear-gradient(122deg,transparent 0 42px,#66dbed16 43px,transparent 45px),linear-gradient(0deg,#080c15,transparent 30%);pointer-events:none}
+#menu.opening #coverHero.painted{z-index:3;inset:auto auto 1% -5%!important;margin:0!important;width:min(70%,73vh)!important;max-height:100%!important;height:auto!important;aspect-ratio:1!important;filter:drop-shadow(0 0 11px #04dfff8c) drop-shadow(0 7px 3px #02040b);animation:hero-cover-idle 4s ease-in-out infinite}
+#coverBoss{position:absolute;z-index:2;right:-4%;bottom:3%;width:77%;height:98%;background:url('boss-cover-v1.webp') no-repeat right bottom/contain;transform:scaleX(-1);filter:drop-shadow(0 0 13px #f8582585);animation:boss-cover-idle 5s ease-in-out infinite}
+#openingArt .coverLabel{z-index:4;bottom:2%;right:2%;font-size:clamp(10px,1.5vw,15px);color:#ffbc7d;letter-spacing:1px;text-shadow:0 2px 4px #000}
+#openingArt .coverLabel strong{display:block;color:#fff;font-size:clamp(12px,2vw,18px)}
+#menu.opening #panel{padding:8px 4px;overflow:auto}
+#menu.opening .edition{font-size:clamp(11px,1.8vw,15px);letter-spacing:3px;color:#ffb77f;font-weight:900;margin:0 0 5px;text-shadow:0 0 14px #ff603f}
+#menu.opening #panel h1{font-size:clamp(40px,6.9vw,95px);line-height:.92;margin:0 0 10px;letter-spacing:.025em;text-shadow:3px 4px #154650,0 0 26px #39e0f170}
+#menu.opening #panel h1 em{color:#ff9a50;text-shadow:3px 4px #762f27,0 0 25px #e83a4080}
+#menu.opening #desc{font-size:clamp(13px,2vw,19px);line-height:1.35;color:#d5e9f0;margin:4px 0 12px}
+#menu.opening #start{min-height:50px!important;font-size:clamp(17px,2.6vw,24px)!important;letter-spacing:1.4px;box-shadow:0 5px 0 #04392d,0 0 20px #45ffc258;animation:start-pulse 3s ease-in-out infinite}
+#menu.opening #start span{float:right}
+#gameSettings{margin-top:12px;border:1px solid #637c8f66;border-radius:8px;background:#070f1ea9;padding:7px 10px;color:#d6ecf2}
+#gameSettings summary{cursor:pointer;font-size:13px;font-weight:800;touch-action:manipulation;color:#b6e8ec}
+#gameSettings[open] summary{margin-bottom:6px}
+#menu.opening #panel #desc:last-child{display:block}
+@keyframes hero-cover-idle{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-4px) rotate(.4deg)}}
+@keyframes boss-cover-idle{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-3px)}}
+@keyframes start-pulse{0%,100%{box-shadow:0 5px 0 #04392d,0 0 15px #45ffc240}50%{box-shadow:0 5px 0 #04392d,0 0 29px #45ffc275}}
+@media(orientation:portrait){
+ #menu.opening{grid-template-rows:minmax(155px,1fr) auto;padding:14px 20px max(10px,env(safe-area-inset-bottom));gap:6px;background:linear-gradient(0deg,#02050e 5%,#090c1be3 40%,#15162d55),url('neon-stage.svg?v=10') center/cover}
+ #menu.opening #panel{padding:4px 0;max-width:none}
+ #menu.opening #panel h1{font-size:clamp(42px,12vw,74px)}
+ #menu.opening #desc{font-size:14px;margin-bottom:8px}
+ #menu.opening #coverHero.painted{width:64%!important;bottom:1%!important;left:-4%!important}
+ #coverBoss{width:78%;height:97%;right:-4%}
+ #menu.opening #start{min-height:48px!important}
+ #gameSettings{margin-top:9px}
+}
+@media(orientation:landscape) and (max-height:475px){
+ #menu.opening{padding:8px 24px}
+ #menu.opening #panel h1{font-size:clamp(36px,6.8vw,65px)}
+ #menu.opening #desc{margin:5px 0 8px}
+ #menu.opening #start{min-height:42px!important}
+ #gameSettings{margin-top:7px;padding:5px 9px}
+ #menu.opening #coverHero.painted{width:min(68%,75vh)!important}
+}
+@media(prefers-reduced-motion:reduce){#menu.opening #coverHero.painted,#coverBoss,#menu.opening #start{animation:none}}
