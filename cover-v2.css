@@ -1,0 +1,58 @@
+/* Cover only: a single cinematic artwork. Nothing here changes gameplay. */
+#menu.opening {
+  --cover-ink:#06101b;
+  padding:0;gap:0;grid-template-columns:minmax(310px,42%) minmax(0,58%);
+  grid-template-rows:minmax(0,1fr);background:#06101b;
+  overflow:hidden;align-items:stretch;justify-items:stretch;isolation:isolate;
+}
+#menu.opening #openingArt {
+  display:block;grid-row:1;grid-column:2;min-height:0;width:100%;height:100%;
+  background:#101b29 url('invasion-cover-v2.webp') center center/cover no-repeat;
+  border:0;isolation:isolate;
+}
+#menu.opening #openingArt:after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#06101b 0%,#06101b00 15%),linear-gradient(0deg,#06101b40,transparent 28%);
+  z-index:2;
+}
+#menu.opening #openingArt:before,#menu.opening #coverHero,#menu.opening #coverBoss,#menu.opening .titleHalo{display:none!important}
+#menu.opening .coverLabel{bottom:clamp(10px,2vh,24px);right:clamp(10px,2vw,24px);z-index:3;background:#07101bcb;border-left:3px solid #ff8149;padding:7px 12px;font-size:10px;color:#ffccaa;letter-spacing:1.6px}
+#menu.opening .coverLabel strong{color:white;font-size:11px;letter-spacing:1px}
+#menu.opening #panel{
+  grid-row:1;grid-column:1;align-self:center;justify-self:center;width:min(90%,500px);
+  max-height:100%;max-width:none;padding:clamp(18px,3.1vw,48px) 0;overflow:auto;
+  background:transparent;border:0;box-shadow:none;border-radius:0;z-index:4;
+}
+#menu.opening .edition{font-size:clamp(10px,1.3vw,14px);letter-spacing:.28em;color:#7cecff;font-weight:900;margin:0 0 10px;text-shadow:0 0 18px #49c7ff50}
+#menu.opening #panel h1{font-family:Impact,'Arial Black',system-ui,sans-serif;font-weight:1000;font-size:clamp(52px,7.7vw,120px);font-style:italic;line-height:.78;letter-spacing:-.055em;margin:0 0 22px;color:#f5fcff;text-shadow:1px 2px #425969,0 0 32px #5ddcf32d}
+#menu.opening #panel h1 em{display:block;font-size:1.14em;color:#ff9a48;text-shadow:0 2px #592719,0 0 30px #f75b283c;letter-spacing:-.045em}
+#menu.opening #desc{font-size:clamp(13px,1.5vw,19px);font-weight:600;letter-spacing:0;line-height:1.42;color:#c3d3e0;max-width:27em;margin:0 0 18px}
+#menu.opening #start{min-height:54px!important;width:100%;padding:13px 18px;border:1px solid #ffdbac!important;border-radius:5px;background:linear-gradient(100deg,#ffe3b2,#ff9a49)!important;color:#21120b!important;font-size:clamp(16px,2vw,22px);font-weight:1000;letter-spacing:.09em;box-shadow:0 5px 0 #7b3219,0 6px 32px #ff984e29;touch-action:manipulation}
+#menu.opening #start:active{transform:translateY(2px);box-shadow:0 2px 0 #7b3219}
+#menu.opening #gameSettings{margin:17px 0 0;background:#0c1926;border:1px solid #375061;color:#b3d3e4;border-radius:6px;padding:10px 12px}
+#menu.opening #gameSettings summary{font-size:12px;color:#b3d3e4;font-weight:700;cursor:pointer}
+#menu.opening #panel p:last-child{color:#91a7b7;margin:14px 0 0;line-height:1.4}
+#menu.opening #panel p:last-child small{font-size:11px;color:#91a7b7}
+@media (orientation:portrait){
+ #menu.opening{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;align-items:stretch}
+ #menu.opening #openingArt{grid-row:1;grid-column:1;background-position:center 47%}
+ #menu.opening #openingArt:after{background:linear-gradient(0deg,#06101b 0%,#06101b00 24%)}
+ #menu.opening .coverLabel{top:max(12px,env(safe-area-inset-top));bottom:auto;right:12px}
+ #menu.opening #panel{grid-row:2;grid-column:1;align-self:end;padding:8px 0 max(18px,env(safe-area-inset-bottom));width:min(calc(100% - 36px),500px);overflow:auto;max-height:52vh}
+ #menu.opening .edition{font-size:10px;margin-bottom:6px}
+ #menu.opening #panel h1{font-size:clamp(44px,12vw,69px);margin:0 0 13px;line-height:.9}
+ #menu.opening #panel h1 em{display:inline;font-size:1em;margin-left:.03em}
+ #menu.opening #desc{font-size:13px;line-height:1.3;margin-bottom:13px}
+ #menu.opening #start{min-height:48px!important}
+ #menu.opening #gameSettings{margin-top:12px;padding:8px 11px}
+ #menu.opening #panel p:last-child{margin-top:9px}
+}
+@media (orientation:landscape) and (max-height:470px){
+ #menu.opening{grid-template-columns:minmax(235px,41%) minmax(0,59%)}
+ #menu.opening #panel{padding:10px 0;width:min(89%,430px)}
+ #menu.opening #panel h1{font-size:clamp(38px,7.2vw,69px);margin-bottom:12px}
+ #menu.opening #desc{font-size:12px;margin-bottom:10px}
+ #menu.opening #start{min-height:41px!important;padding:9px 12px;font-size:15px}
+ #menu.opening #gameSettings{margin-top:11px;padding:7px 9px}
+ #menu.opening #panel p:last-child{display:none}
+}
