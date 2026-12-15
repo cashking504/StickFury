@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+global.window=global;global.Image=function(){};
+require('../monster-visual-v3.js');
+const M=SF_MONSTERS,e={kind:'fist',x:100,y:360,hp:100,face:1,wind:0,cd:0,stun:0};
+M.observe([e],1,360);assert.equal(M.frameOf(e,1),0);
+e.wind=.17;M.observe([e],1.01,360);assert(M.attackState(e,1.01).wind>0);
+e.wind=0;M.observe([e],1.18,360);assert.equal(M.frameOf(e,1.18),3);assert(M.attackState(e,1.18).release>0);
+M.observe([e],1.42,360);assert.equal(M.frameOf(e,1.42),0);
+e.wind=.17;M.observe([e],2,360);e.stun=.4;e.wind=0;M.observe([e],2.03,360);assert.equal(M.attackState(e,2.03).release,0);
+e.stun=0;e.wind=.17;M.observe([e],3,360);e.wind=0;e.y=347;M.observe([e],3.08,360);assert.equal(M.attackState(e,3.08).release,0);
+console.log('Wind, release, recovery, stun and airborne interruption passed.');
