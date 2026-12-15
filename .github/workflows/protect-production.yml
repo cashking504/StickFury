@@ -1,32 +1,91 @@
-# Fails a pull request that changes the production game or the saved walking module
-# unless Cash has added the "owner-approved" label. Pair with branch protection on main.
-name: Protect production
+# Owner approval gate for EVERY pull request (not only ones touching protected files).
+#
+# Sets a commit status named "owner-approval" on the PR's current head SHA:
+#   success  only if Cash posted a comment, directly (not through any GitHub App such as the
+#            Claude or ChatGPT connectors), whose whole body is:  /owner-approve <full 40-char head SHA>
+#            and the comment was never edited;
+#   failure  otherwise, or on ANY error (fail closed).
+# Approval is bound to the SHA: a new push creates a new head with no status, so merging is
+# blocked again until Cash approves that exact head.
+#
+# Both triggers run main's copy of this file (issue_comment and pull_request_target always do),
+# and the job never checks out or runs PR code. It only reads the API.
+# Make "owner-approval" a required status check with source "GitHub Actions" (docs/claude-github-setup.md).
+# Limitations are documented there; this is defense in depth, not by itself an owner-only boundary.
+name: Owner approval
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  issue_comment:
+    types: [created]
 
 permissions:
-  contents: read
+  statuses: write
   pull-requests: read
+  issues: read
+
+concurrency:
+  group: owner-approval-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
 
 jobs:
   guard:
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request && startsWith(github.event.comment.body, '/owner-approve'))
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Check protected files
+      - name: Check owner approval of the current head
         env:
-          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'owner-approved') }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
         run: |
-          changed=$(git diff --name-only "$BASE" "$HEAD" | grep -E '^(index\.html|training-walk-v1\.js|sprites-data\.js|cover-hero\.svg|neon-stage\.svg|fighters-hd\.svg)$' || true)
-          if [ -n "$changed" ] && [ "$APPROVED" != "true" ]; then
-            echo "::error::Protected production/art files changed without the owner-approved label:"
-            echo "$changed"
+          set -euo pipefail
+          HEAD=$(gh api "repos/$REPO/pulls/$PR" --jq '.head.sha')
+          [[ "$HEAD" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Bad head SHA"; exit 1; }
+          status() {
+            gh api -X POST "repos/$REPO/statuses/$HEAD" -f state="$1" -f context=owner-approval \
+              -f description="$2" >/dev/null
+          }
+          # Any unexpected error below marks this head as failed (fail closed).
+          trap 'status failure "Guard error: not approved (fail closed)" || true' ERR
+          status pending "Checking owner approval of ${HEAD:0:7}"
+
+          # Changed files, all pages, including the old path of renamed files. API errors abort.
+          n=$(gh api "repos/$REPO/pulls/$PR" --jq '.changed_files')
+          if [ "$n" -ge 3000 ]; then status failure "Too many files to verify"; exit 1; fi
+          files=""
+          for ((p = 1; (p - 1) * 100 < n; p++)); do
+            files+=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100&page=$p" \
+                       --jq '.[] | .filename, (.previous_filename // empty)')$'\n'
+          done
+          protected=$(printf '%s' "$files" | grep -E \
+            '^(index\.html|training-walk-v1\.js|districts\.js|sprites-data\.js|sprites-hd\.webp|cover-hero\.svg|neon-stage\.svg|fighters-hd\.svg|\.github/.*)$' \
+            | sort -u || true)
+          [ -n "$protected" ] && { echo "Protected files touched (extra care):"; echo "$protected"; }
+
+          # Cash's direct, unedited approval comment naming this exact head SHA. All pages.
+          approved=0
+          for ((p = 1; ; p++)); do
+            page=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100&page=$p")
+            cnt=$(jq 'length' <<<"$page")
+            hit=$(jq --arg o "$OWNER" --arg h "$HEAD" '[.[] | select(
+                    .user.login == $o and .author_association == "OWNER" and
+                    .performed_via_github_app == null and .created_at == .updated_at and
+                    (.body | gsub("^\\s+|\\s+$"; "")) == ("/owner-approve " + $h))] | length' <<<"$page")
+            [ "$hit" -gt 0 ] && approved=1
+            [ "$cnt" -lt 100 ] && break
+          done
+
+          if [ "$approved" = 1 ]; then
+            status success "Cash approved ${HEAD:0:7}"
+            echo "OK: owner approved $HEAD"
+          else
+            status failure "Needs Cash: /owner-approve $HEAD"
+            echo "::error::Not approved. Cash must comment exactly: /owner-approve $HEAD"
             exit 1
           fi
-          echo "OK: no protected files changed, or the owner approved."
