@@ -25,7 +25,9 @@ for(const dev of ['iPhone 13 landscape','iPhone 13']){
   await wait(50)}
  const c1=await pg.evaluate(()=>clock);await send('touchEnd',[J(.05,.32)]);await wait(500);
  const f=(await pg.evaluate(()=>__f)).filter(r=>r.c>c0+.3&&r.c<=c1);
- R.held_s=+(c1-c0).toFixed(1);R.held_minLow=+Math.min(...f.map(r=>r.low)).toFixed(2);R.held_framesBelow06=f.filter(r=>r.low<.6).length;R.weaponsSeen=[...new Set(f.map(r=>r.w))];R.attacksSeen=f.filter(r=>r.a).length;R.recoilSeen=f.filter(r=>r.rc).length;
+ R.held_s=+(c1-c0).toFixed(1);R.held_minLow=+Math.min(...f.map(r=>r.low)).toFixed(2);R.held_framesBelow06=f.filter(r=>r.low<.6).length;
+ // Since crouch-attack option A, melee/recoil stand the hero up; only idle held frames (no action in the last 6 frames) must stay ducked.
+ R.held_idleFramesNotDucking=f.filter((r,i)=>!f.slice(Math.max(0,i-6),i+1).some(q=>q.a||q.rc)&&r.low<.6).length;R.weaponsSeen=[...new Set(f.map(r=>r.w))];R.attacksSeen=f.filter(r=>r.a).length;R.recoilSeen=f.filter(r=>r.rc).length;
  R.rendererCounts=f.reduce((o,r)=>(o[r.r||'none']=(o[r.r||'none']||0)+1,o),{});R.missingButtons=missing;
  R.release_low=+(await pg.evaluate(()=>heroLow)).toFixed(2);
  // sprint start / stop
