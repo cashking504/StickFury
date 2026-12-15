@@ -1,32 +1,66 @@
-# Fails a pull request that changes the production game or the saved walking module
-# unless Cash has added the "owner-approved" label. Pair with branch protection on main.
+# Fails a pull request that changes production, the saved walking module, the original art,
+# districts or these workflows, unless Cash personally approved the CURRENT head commit.
+#
+# "Personally approved" means: the latest "owner-approved" label event on this PR was made by the
+# repository owner directly (not through any GitHub App such as the Claude or ChatGPT connectors).
+# Any new push removes the label, so changes after approval need a fresh approval.
+#
+# This check only blocks merging if Cash makes it a REQUIRED status check on main
+# (see docs/claude-github-setup.md).
 name: Protect production
 
+# pull_request_target runs the version of this file on main, so a PR cannot weaken its own check.
+# It never checks out or runs PR code; it only reads the PR's file list and label events.
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
 permissions:
-  contents: read
-  pull-requests: read
+  pull-requests: write   # only to remove a stale owner-approved label after a new push
+  issues: read
 
 jobs:
   guard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Check protected files
+      - name: Check protected files and owner approval
         env:
-          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'owner-approved') }}
-          BASE: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          PR: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          changed=$(git diff --name-only "$BASE" "$HEAD" | grep -E '^(index\.html|training-walk-v1\.js|sprites-data\.js|cover-hero\.svg|neon-stage\.svg|fighters-hd\.svg)$' || true)
-          if [ -n "$changed" ] && [ "$APPROVED" != "true" ]; then
-            echo "::error::Protected production/art files changed without the owner-approved label:"
-            echo "$changed"
+          n=$(gh api "repos/$REPO/pulls/$PR" --jq '.changed_files')
+          if [ "$n" -gt 100 ]; then
+            echo "::error::$n files changed; too many to verify. Split the PR."
             exit 1
           fi
-          echo "OK: no protected files changed, or the owner approved."
+          changed=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[].filename' | grep -E \
+            '^(index\.html|training-walk-v1\.js|districts\.js|sprites-data\.js|sprites-hd\.webp|cover-hero\.svg|neon-stage\.svg|fighters-hd\.svg|\.github/.*)$' || true)
+          if [ -z "$changed" ]; then
+            echo "OK: no protected files changed."
+            exit 0
+          fi
+          echo "Protected files changed:"; echo "$changed"
+
+          if [ "$ACTION" = "synchronize" ]; then
+            # New commits invalidate any earlier approval.
+            gh api -X DELETE "repos/$REPO/issues/$PR/labels/owner-approved" >/dev/null 2>&1 || true
+            echo "::error::New commits pushed. Cash must re-add the owner-approved label to approve this head."
+            exit 1
+          fi
+
+          ev=$(gh api "repos/$REPO/issues/$PR/events?per_page=100" --jq \
+            '[.[] | select((.event=="labeled" or .event=="unlabeled") and .label.name=="owner-approved")] | last')
+          kind=$(echo "$ev" | jq -r '.event // "none"')
+          actor=$(echo "$ev" | jq -r '.actor.login // ""')
+          app=$(echo "$ev" | jq -r '.performed_via_github_app.slug // ""')
+          echo "Latest owner-approved event: $kind by '$actor' via app '${app:-none}'"
+          if [ "$kind" = "labeled" ] && [ "$actor" = "$OWNER" ] && [ -z "$app" ]; then
+            echo "OK: owner approved head $HEAD."
+            exit 0
+          fi
+          echo "::error::Protected files changed without Cash's direct owner-approved label on this head."
+          exit 1
