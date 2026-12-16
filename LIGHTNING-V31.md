@@ -1,0 +1,7 @@
+# Lightning 31 — separate review only
+Cash asked for mouths to close and reopen realistically and an original lightning-ball power-up: shoot electrical balls from the hero's palm, kill on contact, ten seconds. Based on draft #30 at 1a3c5d4. Original hero artwork, SF_WALK gait, base combat, wave/boss mechanics, and approved movement pass-through preserved. New isolated mechanics are for Claude's review.
+- Jaw sprite-local mouth-only deformation: original painted upper/lower teeth, cavity and lower jaw. Animated rest breaths, anticipation, actual attack release and recovery for claw, wing, other enemies and bosses. Acid projectile origin stays at the actual mouth on release.
+- One pickup in wave 1 and at the beginning of each subsequent five-wave district. On contact, timer = 10 active gameplay seconds, visible countdown; FIRE shoots original electric balls from the open palm. One target per impact, lethal including bosses, no ammo spent. Existing equipped weapon resumes on expiry. Reset clears power; pause freezes timer.
+- Local tests: seven focused checks (first orb, palm origin, no ammo, nearest target, both directions, boss lethal, duration/restore, reset/pause, jaw phases), plus previous 6 movement/feedback, 6 budget, 34 impact, 14 controls, 39 species checks. Native canvas rendered jaw poses and palm, desktop browser collected lightning and killed one monster. No physical iPhone test.
+- Run: node tests/lightning-test.cjs lightning-v31.html
+No production edits, merge, production deployment or authentication changes.
