@@ -1,0 +1,13 @@
+/* App-style power display; no changes to movement control positioning or events. */
+#powerStatus{position:absolute;top:8px;left:8px;display:flex;gap:6px;z-index:2;pointer-events:none;max-width:calc(100% - 16px);font-variant-numeric:tabular-nums}
+#powerStatus[hidden],#powerStatus [hidden],#game:has(#menu:not([hidden])) #powerStatus{display:none!important}
+.power-chip{--power-color:#6ddbff;min-width:105px;background:#071523ed;border:1px solid color-mix(in srgb,var(--power-color) 70%,#253549);border-radius:8px;box-shadow:0 2px 8px #0007;padding:6px 8px 5px;color:#f5fcff;display:grid;gap:3px}
+.power-chip.rapid{--power-color:#ffd477}
+.power-chip .power-top{display:flex;align-items:center;gap:7px;justify-content:space-between;white-space:nowrap}
+.power-chip b{color:var(--power-color);font-size:10px;letter-spacing:.6px;line-height:1.2}
+.power-chip span{font:800 11px system-ui;white-space:nowrap}
+.power-chip .power-meter{height:3px;border-radius:3px;background:#263543;overflow:hidden}
+.power-chip .power-meter i{display:block;height:100%;width:0;background:var(--power-color);box-shadow:0 0 9px var(--power-color)}
+#game header #controlBuild{font-size:10px;color:#9fb3c3;letter-spacing:.65px}
+#controls .utility:active,#controls .utility.on{border-color:#dfffeb!important}
+@media(max-width:430px){#powerStatus{top:5px;left:5px;gap:4px}.power-chip{padding:4px 6px;min-width:88px;border-radius:6px}.power-chip .power-top{gap:4px}.power-chip b{font-size:9px}.power-chip span{font-size:10px}}
