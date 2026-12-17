@@ -33,7 +33,9 @@ const HERO_FNS = ['hurt', 'guardImpact', 'heroDucking', 'spinDamage', 'powerUp',
     // 2. Open-field spitter still retreats to range (behaviour unchanged when not cornered).
     fresh(); p.x = sectorStart + 600; { const e = mk('gun', p.x + 120); enemies = [e]; run(1.2, () => { p.x = sectorStart + 600 }); out.openField = { dx: +(e.x - p.x).toFixed(1), close: e.close || 0 }; ok(e.x - p.x > 150 && !e.close, 'open-field spitter should keep kiting'); }
     // 2b. Kiting stall: spitter pinned by the hero following it, never reaches the wall.
-    fresh(); p.x = sectorStart + 500; { const e = mk('gun', p.x + 110); enemies = [e]; let shots = 0; run(5, () => { p.x = e.x - 110; shots = Math.max(shots, bullets.length) }); out.chased = { shots, hp: p.hp }; ok(shots > 0, 'chased spitter should turn and fire after the stall timer'); }
+    // Count releases from the windup itself: since combat-flow-v30 the acid leaves the mouth ~88 px ahead and can hit the
+    // hero in its spawn frame, so bullets.length after update() reads 0 even though the shot landed (HP 100 -> 84).
+    fresh(); p.x = sectorStart + 500; { const e = mk('gun', p.x + 110); enemies = [e]; let shots = 0, wasWind = 0; run(5, () => { if (wasWind > 0 && e.wind <= 0) shots++; wasWind = e.close ? 0 : e.wind; p.x = e.x - 110 }); out.chased = { shots, hp: p.hp }; ok(shots > 0 && p.hp < 100, 'chased spitter should turn and fire after the stall timer'); }
     // 3. Every kind still lands attacks on an idle hero (same harness as tests/monster-retaliation.test.cjs).
     out.kinds = {};
     for (const kind of ['fist', 'bat', 'runner', 'shield', 'gun', 'boss']) { fresh(); p.x = 440; const e = mk(kind, p.x + (kind === 'gun' ? 230 : kind === 'boss' ? 95 : 65), { face: -1, cd: .08 }); enemies = [e]; let first = null; run(4, i => { if (first === null && p.hp < 100) first = (i + 1) / 60 }); out.kinds[kind] = { hp: +p.hp.toFixed(1), first }; ok(p.hp < 100, kind + ' never landed'); }
