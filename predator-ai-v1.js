@@ -1,7 +1,7 @@
 /* Preview-only distinct attacks. Existing hero movement/collision, weapon
    damage, guard, dodge and elite AI are unchanged. Claude mechanics review. */
 window.SF_PREDATOR_AI=(()=>{
- const tune=Object.freeze({tell:.40,rushSpeed:435,rushTime:.24,rushReach:49,rushDmg:11,recovery:.56,cooldown:3.1,min:118,max:218});
+ const tune=Object.freeze({tell:.40,rushSpeed:435,rushTime:.24,rushReach:49,rushDmg:11,recovery:.56,cooldown:3.1,min:118,max:150});
  const clampX=x=>Math.min(sectorEnd+120,Math.max(sectorStart+12,x));
  function profile(e){
   if(e.boss||e.visualVariant)return null;
